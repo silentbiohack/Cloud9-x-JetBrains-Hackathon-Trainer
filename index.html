@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud9 x JetBrains Hackathon Trainer - HYPERDRIVE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- The Game Engine Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Post-Processing Overlay (CSS Scanlines) -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- UI Layer (HUD) -->
+    <div class="ui-layer">
+        
+        <!-- Top HUD -->
+        <div class="hud-top">
+            <div class="hud-panel left">
+                <div class="hud-label">SCORE</div>
+                <div id="score" class="hud-value">0</div>
+            </div>
+            
+            <div class="hud-panel center">
+                <div id="rampage-msg" class="rampage-warning hidden">RAMPAGE ACTIVE</div>
+            </div>
+
+            <div class="hud-panel right" style="display: flex; gap: 10px; align-items: flex-start; background: none; border: none; box-shadow: none; transform: none; padding: 0;">
+                <div class="hud-panel">
+                    <div class="hud-label">TIME</div>
+                    <div id="timer" class="hud-value">60.0</div>
+                </div>
+                <button id="mute-btn" class="mute-btn">AUDIO: ON</button>
+            </div>
+        </div>
+
+        <!-- Bottom HUD -->
+        <div class="hud-bottom">
+            <div class="hud-panel">
+                <div class="hud-label">LIVES</div>
+                <div id="lives-display" class="lives-bar">
+                    <div class="life-pip active"></div>
+                    <div class="life-pip active"></div>
+                    <div class="life-pip active"></div>
+                </div>
+            </div>
+            <div class="hud-panel">
+                <div class="hud-label">COMBO</div>
+                <div id="combo-display" class="hud-value neon-orange">x1.0</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="modal-overlay">
+        <div class="modal-content">
+            <h1 class="neon-title">Cloud9 x JetBrains <span class="sub">Hackathon Trainer</span></h1>
+            <p class="mission-brief">
+                // MISSION: TARGET ACQUISITION<br>
+                > CLICK <span class="blue">BLUE</span> & <span class="orange">ORANGE</span> TARGETS<br>
+                > AVOID <span class="red">RED BUGS</span><br>
+                > BUILD COMBO FOR <span class="red">RAMPAGE MODE</span>
+            </p>
+            <button id="start-btn" class="cyber-btn">INITIATE SYSTEM</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h1 class="neon-title red">SESSION TERMINATED</h1>
+            <div class="stats-grid">
+                <div class="stat-row">
+                    <span>FINAL SCORE</span>
+                    <span id="final-score" class="white">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>PEAK COMBO</span>
+                    <span id="final-combo" class="orange">x0</span>
+                </div>
+            </div>
+            
+            <div id="new-high-score-msg" class="new-high-score hidden">NEW HIGH SCORE!</div>
+            
+            <div class="leaderboard-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>SCORE</th>
+                            <th>COMBO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="performance-msg" class="perf-msg">ANALYZING...</p>
+            <button id="restart-btn" class="cyber-btn">REBOOT</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
